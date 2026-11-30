@@ -261,3 +261,6 @@ textarea.input { resize: vertical; }
   .product-foot { flex-wrap: wrap; }
 }
 .input[type='color'] { height: 46px; padding: 4px; cursor: pointer; max-width: 140px; }
+
+.btn-pi { background: #593b8b; color: #fff; font-size: 1.05rem; padding: 15px 22px; margin-top: 10px; }
+.btn-pi .pi-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #f0a500; color: #593b8b; font-weight: 900; }

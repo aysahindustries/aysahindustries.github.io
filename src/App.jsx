@@ -8,7 +8,7 @@ import About from './pages/About'
 import Team from './pages/Team'
 import Products from './pages/Products'
 import Contact from './pages/Contact'
-import { Login, Register } from './pages/Auth'
+import { Login, StaffLogin } from './pages/Auth'
 import Account from './pages/Account'
 import Admin from './admin/Admin'
 
@@ -43,9 +43,10 @@ export default function App() {
         <Route path="/products" element={<Shell><Products /></Shell>} />
         <Route path="/contact" element={<Shell><Contact /></Shell>} />
         <Route path="/login" element={<Shell bare><Login /></Shell>} />
-        <Route path="/register" element={<Shell bare><Register /></Shell>} />
+        <Route path="/register" element={<Navigate to="/login" />} />
+        <Route path="/staff" element={<Shell bare><StaffLogin /></Shell>} />
         <Route path="/account" element={user ? <Shell><Account /></Shell> : <Navigate to="/login" />} />
-        <Route path="/admin/*" element={isAdmin ? <Admin /> : <Navigate to={user ? '/account' : '/login'} />} />
+        <Route path="/admin/*" element={isAdmin ? <Admin /> : <Navigate to={user ? '/account' : '/staff'} />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>

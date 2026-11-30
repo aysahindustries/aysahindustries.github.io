@@ -1,5 +1,9 @@
 export const T = {
   rw: {
+    pi_login: 'Injira na Pi', pi_login_lead: 'Koresha konti yawe ya Pi Network kwinjira. Nta email cyangwa ijambo ry\u2019ibanga ukeneye.',
+    pi_login_note: 'Bikora muri Pi Browser gusa. Konti yawe ifungurwa ubwa mbere winjiye.', not_pi_login: 'Fungura uru rubuga muri Pi Browser kugira ngo winjire na Pi.',
+    staff_login: 'Abakozi binjira', staff_lead: 'Ahagenewe ubuyobozi bwa AYSAH gusa.', pi_user: 'Konti ya Pi', optional: 'si ngombwa',
+    phone_why: 'Bidufasha kuguhamagara ku bijyanye no kukugezaho imodoka.',
     home: 'Ahabanza', about: 'Abo turi bo', team: 'Itsinda', products: 'Ibicuruzwa', contact: 'Twandikire',
     login: 'Injira', register: 'Iyandikishe', logout: 'Sohoka', my_account: 'Konti yanjye', admin: 'Ubuyobozi',
     hello: 'Muraho', pi_bar: 'Kwishyura na Pi biboneka muri Pi Browser',
@@ -29,6 +33,10 @@ export const T = {
     demo_note: 'DEMO: amakuru abikwa muri iyi browser gusa.', rights: 'Uburenganzira bwose burabitswe.', quick_links: 'Aho wajya', follow: 'Dukurikire',
   },
   en: {
+    pi_login: 'Sign in with Pi', pi_login_lead: 'Use your Pi Network account to sign in. No email or password needed.',
+    pi_login_note: 'Works in the Pi Browser only. Your account is created the first time you sign in.', not_pi_login: 'Open this site in the Pi Browser to sign in with Pi.',
+    staff_login: 'Staff sign-in', staff_lead: 'For AYSAH management only.', pi_user: 'Pi account', optional: 'optional',
+    phone_why: 'Helps us call you about delivering your vehicle.',
     home: 'Home', about: 'About us', team: 'Team', products: 'Products', contact: 'Contact us',
     login: 'Sign in', register: 'Register', logout: 'Sign out', my_account: 'My account', admin: 'Admin',
     hello: 'Hello', pi_bar: 'Pi payments available in the Pi Browser',

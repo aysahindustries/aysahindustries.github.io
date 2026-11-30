@@ -18,7 +18,7 @@ export default function Header({ bare }) {
     await api.auth.signOut()
     nav('/')
   }
-  const first = (user?.profile?.full_name || user?.email || '').split(' ')[0]
+  const first = (user?.profile?.full_name || user?.profile?.pi_username || '').split(' ')[0]
 
   return (
     <header className="site-header">
@@ -59,10 +59,7 @@ export default function Header({ bare }) {
                   <button className="nav-link linkbtn" onClick={logout}>{t('logout')}</button>
                 </>
               ) : (
-                <>
-                  <NavLink to="/login" className="nav-link strong">{t('login')}</NavLink>
-                  <NavLink to="/register" className="nav-link strong">{t('register')}</NavLink>
-                </>
+                <NavLink to="/login" className="nav-link strong">π {t('pi_login')}</NavLink>
               )}
             </nav>
           </div>

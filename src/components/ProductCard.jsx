@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context'
-import { api } from '../lib/api'
+import { api, isPiAccountEmail } from '../lib/api'
 import { payWithPi } from '../lib/pi'
 
 export function PayModal({ state, onClose }) {
@@ -51,8 +51,8 @@ export function useBuy() {
     const isPaid = p.kind === 'product' && Number(p.price_pi) > 0
     const order = await api.insert('orders', {
       user_id: user.id,
-      customer_name: user.profile?.full_name || '',
-      customer_email: user.email,
+      customer_name: user.profile?.full_name || user.profile?.pi_username || '',
+      customer_email: isPiAccountEmail(user.email) ? '' : user.email,
       customer_phone: user.profile?.phone || '',
       product_id: p.id,
       product_name: p.name,

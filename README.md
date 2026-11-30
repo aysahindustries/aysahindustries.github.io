@@ -9,7 +9,9 @@ Free hosting:
 - **Pi Developer Portal**: makes the site a Pi app, so clients can pay in Pi inside the Pi Browser
 
 Until Supabase is connected, the site runs in **DEMO mode**. All data is kept only in the visitor's browser.
-Demo admin login: `aysah22n@gmail.com` / `Aysah@2026`
+Demo admin login (at `/#/staff`): `aysah22n@gmail.com` / `Aysah@2026`
+
+**Sign-in:** clients sign in with **Pi** only (button "Injira na Pi", Pi Browser). The owner/admin signs in with email at **https://aysahindustries.github.io/#/staff** (not linked in the menu).
 
 ---
 
@@ -75,3 +77,12 @@ npm install
 cp .env.example .env   # fill in, or leave empty for demo mode
 npm run dev
 ```
+
+## Sign in with Pi (needed for the Pi Ecosystem listing)
+1. Supabase → SQL Editor → run:
+   ```sql
+   alter table public.profiles add column if not exists pi_uid text unique;
+   alter table public.profiles add column if not exists pi_username text;
+   ```
+2. Supabase → Edge Functions → Deploy a new function → Via Editor → name `pi-login` → paste `supabase/functions/pi-login/index.ts` → Deploy.
+3. In that function's **Settings**, turn **Verify JWT with legacy secret** OFF → Save.

@@ -6,6 +6,7 @@ import { DEFAULT_SETTINGS, SEED, ADMIN_EMAIL } from './defaults'
 
 const URL_ = import.meta.env.VITE_SUPABASE_URL
 const KEY_ = import.meta.env.VITE_SUPABASE_ANON_KEY
+export const isPiAccountEmail = (e) => /@pi-users\.aysah\.app$/.test(e || '')
 export const MODE = URL_ && KEY_ ? 'supabase' : 'demo'
 
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
@@ -73,6 +74,16 @@ function supabaseApi() {
       async signIn({ email, password }) {
         const { error } = await sb.auth.signInWithPassword({ email, password })
         if (error) throw new Error(error.message)
+      },
+      async signInWithPi({ accessToken }) {
+        const { data, error } = await sb.functions.invoke('pi-login', { body: { accessToken } })
+        if (error) {
+          let msg = error.message
+          try { msg = (await error.context.json()).error || msg } catch { /* keep msg */ }
+          throw new Error(msg)
+        }
+        const { error: e2 } = await sb.auth.signInWithPassword({ email: data.email, password: data.password })
+        if (e2) throw new Error(e2.message)
       },
       async signOut() {
         await sb.auth.signOut()
@@ -203,6 +214,17 @@ function demoApi() {
         const u = d.users.find((x) => x.email === email.trim().toLowerCase() && x.password === password)
         if (!u) throw new Error('Email cyangwa ijambo ry’ibanga sibyo. / Wrong email or password.')
         d.session = u.id
+        save()
+        emit(me())
+      },
+      async signInWithPi({ user }) {
+        const d = load()
+        let p = d.profiles.find((x) => x.pi_uid === user.uid)
+        if (!p) {
+          p = { id: uid(), email: `pi-${user.uid}@pi-users.aysah.app`, full_name: user.username, pi_uid: user.uid, pi_username: user.username, phone: '', role: 'client', created_at: now() }
+          d.profiles.push(p)
+        }
+        d.session = p.id
         save()
         emit(me())
       },

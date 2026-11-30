@@ -16,8 +16,12 @@ create table if not exists public.profiles (
   full_name text,
   phone text,
   role text not null default 'client' check (role in ('client','admin')),
+  pi_uid text unique,
+  pi_username text,
   created_at timestamptz default now()
 );
+alter table public.profiles add column if not exists pi_uid text unique;
+alter table public.profiles add column if not exists pi_username text;
 
 create table if not exists public.slides (
   id uuid primary key default gen_random_uuid(),

@@ -34,7 +34,7 @@ export default function Account() {
         <div className="sec-head">
           <div>
             <div className="eyebrow dark">{t('my_account')}</div>
-            <h2>{t('hello')}, {p.full_name || user.email}</h2>
+            <h2>{t('hello')}, {p.full_name || user.profile?.pi_username}</h2>
           </div>
         </div>
         <div className="account-grid">
@@ -73,9 +73,13 @@ export default function Account() {
           </div>
           <form className="card pad-lg form" onSubmit={save}>
             <h3>{t('profile')}</h3>
-            <label>{t('email')}<input className="input" value={user.email} disabled /></label>
+            {user.profile?.pi_username ? (
+              <label>{t('pi_user')}<input className="input" value={'@' + user.profile.pi_username} disabled /></label>
+            ) : (
+              <label>{t('email')}<input className="input" value={user.email} disabled /></label>
+            )}
             <label>{t('name')}<input className="input" value={p.full_name} onChange={(e) => setP({ ...p, full_name: e.target.value })} /></label>
-            <label>{t('phone')}<input className="input" value={p.phone} onChange={(e) => setP({ ...p, phone: e.target.value })} /></label>
+            <label>{t('phone')} <span className="tiny muted">({t('optional')})</span><input className="input" value={p.phone} onChange={(e) => setP({ ...p, phone: e.target.value })} /><span className="tiny muted">{t('phone_why')}</span></label>
             {saved && <div className="ok">{t('saved')}</div>}
             <button className="btn btn-dark">{t('save')}</button>
           </form>

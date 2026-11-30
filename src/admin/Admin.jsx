@@ -314,11 +314,11 @@ function Clients() {
       <div className="adm-head"><h2>Clients</h2></div>
       <div className="card table-wrap">
         <table className="table">
-          <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Joined</th><th>Role</th></tr></thead>
+          <thead><tr><th>Name</th><th>Pi user / email</th><th>Phone</th><th>Orders</th><th>Joined</th><th>Role</th></tr></thead>
           <tbody>
             {rows.map((p) => (
               <tr key={p.id}>
-                <td><b>{p.full_name}</b></td><td>{p.email}</td><td>{p.phone}</td>
+                <td><b>{p.full_name}</b></td><td>{p.pi_username ? 'π @' + p.pi_username : p.email}</td><td>{p.phone}</td>
                 <td>{orders.filter((o) => o.user_id === p.id).length}</td>
                 <td className="nowrap">{fmt(p.created_at)}</td>
                 <td>

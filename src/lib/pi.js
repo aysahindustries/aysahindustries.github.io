@@ -18,7 +18,7 @@ function withTimeout(p, ms, msg) {
   return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))])
 }
 
-async function authenticate() {
+export async function authenticate() {
   init()
   if (!authPromise) {
     authPromise = withTimeout(
@@ -36,6 +36,21 @@ async function authenticate() {
     })
   }
   return authPromise
+}
+
+/** Sign in with Pi. Returns { accessToken, user: { uid, username } }. */
+export async function piSignIn() {
+  if (MODE === 'demo') {
+    await new Promise((r) => setTimeout(r, 500))
+    return { accessToken: 'demo', user: { uid: 'demo-pioneer', username: 'pioneer_demo' } }
+  }
+  if (!piAvailable()) throw new Error('NOT_PI_BROWSER')
+  try {
+    return await authenticate()
+  } catch (e) {
+    if (e.message === 'PI_TIMEOUT') throw new Error('NOT_PI_BROWSER')
+    throw e
+  }
 }
 
 /**

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useApp } from '../context'
 import MapEmbed from './MapEmbed'
+import { looksLikePiBrowser } from '../lib/pi'
 
 export default function Footer() {
   const { settings, t, loc } = useApp()
@@ -10,11 +11,11 @@ export default function Footer() {
         <div>
           <div className="footer-logo"><img src={settings.logo_url} alt={settings.company_name} /></div>
           <p className="muted-light">{loc(settings, 'footer_text')}</p>
-          <div className="socials">
+          {!looksLikePiBrowser() && <div className="socials">
             {settings.facebook && <a href={settings.facebook} target="_blank" rel="noreferrer">Facebook</a>}
             {settings.instagram && <a href={settings.instagram} target="_blank" rel="noreferrer">Instagram</a>}
             {settings.whatsapp && <a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a>}
-          </div>
+          </div>}
         </div>
         <div>
           <h4>{t('quick_links')}</h4>
