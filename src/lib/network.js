@@ -1,5 +1,10 @@
 // The same code serves two Pi apps:
-//   https://aysahindustries.github.io   -> Mainnet app (real Pi)
-//   https://aysah-testnet.github.io     -> Testnet app (test Pi, orders are not real)
-export const NETWORK = typeof location !== 'undefined' && /testnet/i.test(location.hostname) ? 'testnet' : 'mainnet'
+//   aysahindustries.github.io  -> Mainnet app (real Pi)
+//   aysah-testnet.github.io    -> Testnet app (built with VITE_PI_NETWORK=testnet)
+// Pi may also show either one through a *.pinet.com address, so the build setting decides.
+export const NETWORK =
+  import.meta.env.VITE_PI_NETWORK === 'testnet' ||
+  (typeof location !== 'undefined' && /testnet/i.test(location.hostname))
+    ? 'testnet'
+    : 'mainnet'
 export const IS_TESTNET = NETWORK === 'testnet'
