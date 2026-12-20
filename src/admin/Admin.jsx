@@ -64,7 +64,7 @@ function Dashboard() {
       setS({
         products: p.length,
         orders: o.length,
-        paid: o.filter((x) => ['paid', 'processing', 'delivered'].includes(x.status)).reduce((a, x) => a + Number(x.amount_pi || 0), 0),
+        paid: o.filter((x) => x.network !== 'testnet' && ['paid', 'processing', 'delivered'].includes(x.status)).reduce((a, x) => a + Number(x.amount_pi || 0), 0),
         unread: m.filter((x) => !x.read).length,
         clients: c.filter((x) => x.role !== 'admin').length,
         recent: o.slice(0, 6),
@@ -254,7 +254,7 @@ function Orders() {
               <tr key={o.id}>
                 <td className="nowrap">{fmt(o.created_at)}</td>
                 <td><b>{o.customer_name}</b><div className="tiny muted">{o.customer_email}<br />{o.customer_phone}</div></td>
-                <td>{o.product_name}<div className="tiny muted">{o.kind}{o.txid && <> · tx {String(o.txid).slice(0, 10)}…</>}</div></td>
+                <td>{o.network === 'testnet' && <span className="badge st-cancelled">TESTNET</span>} {o.product_name}<div className="tiny muted">{o.kind}{o.txid && <> · tx {String(o.txid).slice(0, 10)}…</>}</div></td>
                 <td className="nowrap">{o.amount_pi ? o.amount_pi + ' π' : '—'}</td>
                 <td>
                   <select className="input sm" value={o.status} onChange={(e) => upd(o, { status: e.target.value })}>

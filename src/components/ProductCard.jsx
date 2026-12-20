@@ -4,6 +4,7 @@ import { useApp } from '../context'
 import { api, isPiAccountEmail } from '../lib/api'
 import { payWithPi } from '../lib/pi'
 import { isPromo, discount } from '../lib/categories'
+import { NETWORK } from '../lib/network'
 
 export function PayModal({ state, onClose }) {
   const { t } = useApp()
@@ -60,6 +61,7 @@ export function useBuy() {
       kind: p.kind,
       amount_pi: isPaid ? Number(p.price_pi) : 0,
       status: isPaid ? 'pending' : 'requested',
+      network: NETWORK,
     })
     if (!isPaid) {
       setPay({ status: 'info', title: p.name, message: t('request_sent') })

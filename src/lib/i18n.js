@@ -1,5 +1,6 @@
 export const T = {
   rw: {
+    testnet_banner: 'IGERAGEZA (Testnet): kwishyura bikoresha Pi z\u2019igerageza, nta modoka igurwa koko.',
     edit: 'Hindura',
     nav_home: 'Ahabanza', nav_cars: 'Imodoka', nav_services: 'Serivisi', nav_orders: 'Ibyo naguze', nav_account: 'Konti',
     search_ph: 'Shakisha imodoka, serivisi\u2026', categories: 'Ibyiciro', promos: 'Poromosiyo', see_all: 'Reba byose', limited: 'Igihe gito',
@@ -40,6 +41,7 @@ export const T = {
     demo_note: 'DEMO: amakuru abikwa muri iyi browser gusa.', rights: 'Uburenganzira bwose burabitswe.', quick_links: 'Aho wajya', follow: 'Dukurikire',
   },
   en: {
+    testnet_banner: 'TEST version (Testnet): payments use test Pi and orders are not real purchases.',
     edit: 'Edit',
     nav_home: 'Home', nav_cars: 'Vehicles', nav_services: 'Services', nav_orders: 'My orders', nav_account: 'Account',
     search_ph: 'Search vehicles, services\u2026', categories: 'Categories', promos: 'Promotions', see_all: 'See all', limited: 'Limited',

@@ -65,6 +65,7 @@ create table if not exists public.orders (
   paid_at timestamptz,
   created_at timestamptz default now()
 );
+alter table public.orders add column if not exists network text not null default 'mainnet' check (network in ('mainnet','testnet'));
 
 create table if not exists public.messages (
   id uuid primary key default gen_random_uuid(),

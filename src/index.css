@@ -410,3 +410,5 @@ s.old { color: var(--muted); font-size: .85rem; font-weight: 600; margin-left: 8
   .section { padding: 36px 0; }
   .ir { grid-template-columns: 90px 1fr auto; }
 }
+
+.testnet-banner { background: #7c3aed; color: #fff; font-weight: 700; font-size: .85rem; text-align: center; padding: 8px 14px; }

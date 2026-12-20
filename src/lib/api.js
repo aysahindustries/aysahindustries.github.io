@@ -3,6 +3,7 @@
 //  - "demo": everything stored in this browser only (used when Supabase isn't configured yet).
 import { createClient } from '@supabase/supabase-js'
 import { DEFAULT_SETTINGS, SEED, ADMIN_EMAIL } from './defaults'
+import { NETWORK } from './network'
 
 const URL_ = import.meta.env.VITE_SUPABASE_URL
 const KEY_ = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -97,12 +98,12 @@ function supabaseApi() {
       },
     },
     async piApprove(body) {
-      const { data, error } = await sb.functions.invoke('pi-approve', { body })
+      const { data, error } = await sb.functions.invoke('pi-approve', { body: { ...body, network: NETWORK } })
       if (error) throw new Error(error.message)
       return data
     },
     async piComplete(body) {
-      const { data, error } = await sb.functions.invoke('pi-complete', { body })
+      const { data, error } = await sb.functions.invoke('pi-complete', { body: { ...body, network: NETWORK } })
       if (error) throw new Error(error.message)
       return data
     },

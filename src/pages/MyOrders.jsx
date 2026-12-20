@@ -16,7 +16,7 @@ export default function MyOrders() {
     load()
   }, [load])
 
-  const paid = (orders || []).filter((o) => ['paid', 'processing', 'delivered'].includes(o.status))
+  const paid = (orders || []).filter((o) => o.network !== 'testnet' && ['paid', 'processing', 'delivered'].includes(o.status))
   const total = paid.reduce((a, o) => a + Number(o.amount_pi || 0), 0)
   const fmt = (d) => new Date(d).toLocaleString(lang === 'rw' ? 'fr-RW' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -47,7 +47,7 @@ export default function MyOrders() {
               <div className="hist-row" key={o.id}>
                 <div className="hist-ic"><IReceipt size={20} /></div>
                 <div className="hist-main">
-                  <b>{o.product_name}</b>
+                  <b>{o.network === 'testnet' && '🧪 '}{o.product_name}</b>
                   <span className="tiny muted">{fmt(o.created_at)}</span>
                   {o.admin_note && <span className="tiny">{t('note')}: {o.admin_note}</span>}
                 </div>

@@ -13,6 +13,12 @@ import Account from './pages/Account'
 import Admin from './admin/Admin'
 import MyOrders from './pages/MyOrders'
 import { AppHeader, BottomNav } from './components/MobileChrome'
+import { IS_TESTNET } from './lib/network'
+
+function TestnetBanner() {
+  const { t } = useApp()
+  return IS_TESTNET ? <div className="testnet-banner">🧪 {t('testnet_banner')}</div> : null
+}
 
 function ScrollTop() {
   const { pathname, search } = useLocation()
@@ -25,6 +31,7 @@ function ScrollTop() {
 function Shell({ children, bare }) {
   return (
     <>
+      <TestnetBanner />
       <Header bare={bare} />
       {!bare && <AppHeader />}
       <main className={bare ? '' : 'with-bottom-nav'}>{children}</main>
