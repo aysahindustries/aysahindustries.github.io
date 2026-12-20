@@ -23,6 +23,7 @@ create table if not exists public.profiles (
 alter table public.profiles add column if not exists pi_uid text unique;
 alter table public.profiles add column if not exists pi_username text;
 
+
 create table if not exists public.slides (
   id uuid primary key default gen_random_uuid(),
   sort int default 10,
@@ -41,6 +42,8 @@ create table if not exists public.products (
   available boolean default true, featured boolean default false,
   created_at timestamptz default now()
 );
+alter table public.products add column if not exists old_price_pi numeric(18,7);
+alter table public.products add column if not exists promo_until date;
 
 create table if not exists public.team (
   id uuid primary key default gen_random_uuid(),

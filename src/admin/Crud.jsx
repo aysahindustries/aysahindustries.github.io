@@ -22,7 +22,9 @@ export default function Crud({ table, title, fields, columns, defaults = {}, ord
     setBusy(true)
     setErr('')
     try {
-      const { id, created_at, ...data } = edit
+      const { id, created_at, ...raw } = edit
+      // empty boxes are saved as "no value" (the database rejects '' for numbers and dates)
+      const data = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, v === '' ? (k === 'price_pi' ? 0 : null) : v]))
       if (id) await api.update(table, id, data)
       else await api.insert(table, data)
       setEdit(null)

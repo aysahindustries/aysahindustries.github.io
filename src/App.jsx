@@ -11,12 +11,14 @@ import Contact from './pages/Contact'
 import { Login, StaffLogin } from './pages/Auth'
 import Account from './pages/Account'
 import Admin from './admin/Admin'
+import MyOrders from './pages/MyOrders'
+import { AppHeader, BottomNav } from './components/MobileChrome'
 
 function ScrollTop() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, search])
   return null
 }
 
@@ -24,8 +26,10 @@ function Shell({ children, bare }) {
   return (
     <>
       <Header bare={bare} />
-      <main>{children}</main>
+      {!bare && <AppHeader />}
+      <main className={bare ? '' : 'with-bottom-nav'}>{children}</main>
       {!bare && <Footer />}
+      <BottomNav />
     </>
   )
 }
@@ -45,6 +49,7 @@ export default function App() {
         <Route path="/login" element={<Shell bare><Login /></Shell>} />
         <Route path="/register" element={<Navigate to="/login" />} />
         <Route path="/staff" element={<Shell bare><StaffLogin /></Shell>} />
+        <Route path="/orders" element={user ? <Shell><MyOrders /></Shell> : <Navigate to="/login?next=/orders" />} />
         <Route path="/account" element={user ? <Shell><Account /></Shell> : <Navigate to="/login" />} />
         <Route path="/admin/*" element={isAdmin ? <Admin /> : <Navigate to={user ? '/account' : '/staff'} />} />
         <Route path="*" element={<Navigate to="/" />} />

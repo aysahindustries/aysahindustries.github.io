@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context'
 import { api, isPiAccountEmail } from '../lib/api'
 import { payWithPi } from '../lib/pi'
+import { isPromo, discount } from '../lib/categories'
 
 export function PayModal({ state, onClose }) {
   const { t } = useApp()
@@ -78,6 +79,7 @@ export default function ProductCard({ p, onBuy }) {
       <div className="product-img" style={{ backgroundImage: `url("${p.image_url}")` }}>
         <span className="chip">{p.category || 'AYSAH'}</span>
         {!p.available && <span className="chip sold">{t('sold_out')}</span>}
+        {p.available && isPromo(p) && <span className="chip promo">-{discount(p)}%</span>}
       </div>
       <div className="product-body">
         <div className="kicker">{p.kind === 'service' ? t('service') : t('product')}</div>
@@ -87,7 +89,10 @@ export default function ProductCard({ p, onBuy }) {
           <div>
             <div className="tiny muted">{t('price')}</div>
             {priced ? (
-              <div className="price">{Number(p.price_pi).toLocaleString()} <span className="gold">π Pi</span></div>
+              <div className="price">
+                {Number(p.price_pi).toLocaleString()} <span className="gold">π Pi</span>
+                {isPromo(p) && <s className="old">{Number(p.old_price_pi).toLocaleString()}</s>}
+              </div>
             ) : (
               <div className="price sm">{t('on_quote')}</div>
             )}

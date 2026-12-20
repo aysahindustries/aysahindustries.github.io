@@ -1,5 +1,12 @@
 export const T = {
   rw: {
+    edit: 'Hindura',
+    nav_home: 'Ahabanza', nav_cars: 'Imodoka', nav_services: 'Serivisi', nav_orders: 'Ibyo naguze', nav_account: 'Konti',
+    search_ph: 'Shakisha imodoka, serivisi\u2026', categories: 'Ibyiciro', promos: 'Poromosiyo', see_all: 'Reba byose', limited: 'Igihe gito',
+    pi_strip: 'Pi Network \u2014 kwishyura na Pi gusa', tr1: 'Kwishyura neza', tr1t: 'Bigenzurwa', tr2: 'Pi gusa', tr2t: 'Nta yandi mafaranga', tr3: 'Ubufasha', tr3t: 'Turi kumwe nawe',
+    help: 'Ubufasha & Twandikire', help_t: 'Ibibazo, twandikire', language: 'Ururimi', about_t: 'Menya AYSAH INDUSTRIES', team_t: 'Abakozi bacu',
+    profile_t: 'Hindura amakuru yawe', orders_t: 'Ibyo watumije n\u2019aho bigeze', no_results: 'Nta kintu kibonetse.', results_for: 'Ibisubizo bya', clear: 'Kuraho',
+    sign_in_prompt: 'Injira na Pi ubone ibyo watumije, ugure kandi ukurikirane serivisi.', ends: 'Birangira', admin_t: 'Gucunga urubuga',
     pi_login: 'Injira na Pi', pi_login_lead: 'Koresha konti yawe ya Pi Network kwinjira. Nta email cyangwa ijambo ry\u2019ibanga ukeneye.',
     pi_login_note: 'Bikora muri Pi Browser gusa. Konti yawe ifungurwa ubwa mbere winjiye.', not_pi_login: 'Fungura uru rubuga muri Pi Browser kugira ngo winjire na Pi.',
     staff_login: 'Abakozi binjira', staff_lead: 'Ahagenewe ubuyobozi bwa AYSAH gusa.', pi_user: 'Konti ya Pi', optional: 'si ngombwa',
@@ -33,6 +40,13 @@ export const T = {
     demo_note: 'DEMO: amakuru abikwa muri iyi browser gusa.', rights: 'Uburenganzira bwose burabitswe.', quick_links: 'Aho wajya', follow: 'Dukurikire',
   },
   en: {
+    edit: 'Edit',
+    nav_home: 'Home', nav_cars: 'Vehicles', nav_services: 'Services', nav_orders: 'My orders', nav_account: 'Account',
+    search_ph: 'Search vehicles, services\u2026', categories: 'Categories', promos: 'Promotions', see_all: 'See all', limited: 'Limited',
+    pi_strip: 'Pi Network \u2014 100% Pi payments', tr1: 'Secure pay', tr1t: 'Server-verified', tr2: 'Pi only', tr2t: 'No other currency', tr3: 'Support', tr3t: 'We are here for you',
+    help: 'Help & Contact', help_t: 'Questions, contact us', language: 'Language', about_t: 'About AYSAH INDUSTRIES', team_t: 'Our people',
+    profile_t: 'Edit your details', orders_t: 'Your orders and their status', no_results: 'Nothing found.', results_for: 'Results for', clear: 'Clear',
+    sign_in_prompt: 'Sign in with Pi to buy, see your orders and follow services.', ends: 'Ends', admin_t: 'Manage the website',
     pi_login: 'Sign in with Pi', pi_login_lead: 'Use your Pi Network account to sign in. No email or password needed.',
     pi_login_note: 'Works in the Pi Browser only. Your account is created the first time you sign in.', not_pi_login: 'Open this site in the Pi Browser to sign in with Pi.',
     staff_login: 'Staff sign-in', staff_lead: 'For AYSAH management only.', pi_user: 'Pi account', optional: 'optional',

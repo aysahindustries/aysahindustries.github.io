@@ -189,6 +189,8 @@ function Products() {
         { k: 'name', label: 'Name', full: true },
         { k: 'description_rw', label: 'Description (RW)', type: 'textarea', rows: 3 }, { k: 'description_en', label: 'Description (EN)', type: 'textarea', rows: 3 },
         { k: 'price_pi', label: 'Price in Pi', type: 'number', hint: '0 = "price on request" (client sends a request instead of paying).' },
+        { k: 'old_price_pi', label: 'Old price in Pi (for a promotion)', type: 'number', hint: 'Higher than the price = shown in "Poromosiyo" with a -% badge. Leave empty for no promotion.' },
+        { k: 'promo_until', label: 'Promotion ends on (YYYY-MM-DD)', hint: 'Optional, e.g. 2026-12-31. After this date the promotion disappears.' },
         { k: 'image_url', label: 'Photo', type: 'image' },
         { k: 'available', label: 'Available', type: 'checkbox' }, { k: 'featured', label: 'Show on home page', type: 'checkbox' },
       ]}
@@ -196,7 +198,7 @@ function Products() {
         { label: 'Photo', render: (r) => <Thumb src={r.image_url} /> },
         { label: 'Name', render: (r) => <><b>{r.name}</b><div className="tiny muted">{r.category}</div></> },
         { label: 'Type', render: (r) => r.kind },
-        { label: 'Price', render: (r) => (r.price_pi > 0 ? r.price_pi + ' π' : 'on request') },
+        { label: 'Price', render: (r) => (r.price_pi > 0 ? <>{r.price_pi} π{Number(r.old_price_pi) > Number(r.price_pi) && <div className="tiny muted"><s>{r.old_price_pi} π</s> promo</div>}</> : 'on request') },
         { label: 'Status', render: (r) => (r.available ? 'Available' : 'Sold') + (r.featured ? ' · ★' : '') },
       ]}
     />
