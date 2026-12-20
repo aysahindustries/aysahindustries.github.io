@@ -37,11 +37,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-              - name: Make the Testnet copy at /testnet/
-        run: |
-          mkdir -p dist/testnet
-          cp -r dist/index.html dist/assets dist/images dist/favicon.png dist/privacy.html dist/terms.html dist/testnet/
-          ls dist/testnet
+    
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
